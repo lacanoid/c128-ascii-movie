@@ -17,14 +17,7 @@ It boots by itself.
 Three hundred years ago somebody opened a bracket and never closed it. Since then no day can end, no soup can cool, and no
 joke can reach its. Una, a farmer who talks to vegetables, goes to find the other half.
 
-A silent movie in 34 parts, with cows, aliens, cow aliens, and thirteen numbered true statements.
-
-| | |
-|---|---|
-| ![Submarine and squid](screenshots/submarine.png) | ![Cow at three in the morning](screenshots/cow.png) |
-| ![Flying over mountains](screenshots/mountains.png) | ![A planet with rings](screenshots/planet.png) |
-| ![Space station](screenshots/station.png) | ![Black hole](screenshots/black-hole.png) |
-| ![True statement 4](screenshots/true-statement.png) | |
+A silent movie in 34 parts. The scripts in `movie/` give everything away: watch it first.
 
 ## Keys
 | Key | |
@@ -56,8 +49,7 @@ Make the film and the test animation with:
     TITLE="Demo" ./build.sh build/demo.txt build/demo.d81
 
 Script and scenes: `movie/bracket.py`; the chapters added later: `movie/chapters.py`.
-Shaded 3D (planets, station, submarine, mountains): `movie/solid.py`. Studio (cards, balloons, iris, cast): `movie/stage.py`.
-`F.true(...)` shows a numbered statement that sounds like nonsense and is correct: check new ones before adding them.
+Shaded 3D: `movie/solid.py`. Studio (cards, balloons, iris, cast): `movie/stage.py`.
 Music and effects: `movie/bracket.snd`. `tools/sheet.py` makes contact sheets of frames.
 
 Forty of the effects come from [sonido64](https://github.com/lacanoid/sonido64) by lacanoid: the KLING
@@ -101,7 +93,7 @@ Runs VICE and compares the VDC memory with the movie after each frame.
 Records picture and SID sound from VICE without a window, at twice normal speed. Needs ffmpeg.
 
 ## Credits
-Sound effects: [sonido64](https://github.com/lacanoid/sonido64) by lacanoid. The Other Brain: [c128cpm22](https://github.com/lacanoid/c128cpm22).
+Sound effects: [sonido64](https://github.com/lacanoid/sonido64) by lacanoid. With a nod to [c128cpm22](https://github.com/lacanoid/c128cpm22).
 The player, tools and film were made with AI (Claude Code), directed by lacanoid. The film's drawings and text are original;
 the stories it nods to, and the tunes it borrows, are old enough to belong to everybody.
 
