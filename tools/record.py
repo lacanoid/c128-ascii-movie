@@ -15,13 +15,15 @@ def main():
     ap.add_argument("--frames", type=int, default=10**9); ap.add_argument("--port", type=int, default=6750); a = ap.parse_args()
     data = open(a.movie, "rb").read(); movie = list(asciipack.decode(data)); w, h, ticks = data[2], data[3], data[7]
     if ticks != 60 // FPS: sys.exit("only movies in 1/15 s units")
+    if not any(f[2] for f in movie[:a.frames]): sys.exit("this movie has no sound: the recorder needs at least one to line things up")
     total = min(len(movie), a.frames); L = V.labels(); tmp = tempfile.mkdtemp(); wav, video = tmp + "/s.wav", tmp + "/v.mkv"
     p = subprocess.Popen([a.vice, "-config", tmp + "/rc", "-default", "-80col", "-sound", "-sounddev", "wav", "-soundarg", wav, "-soundoutput", "1",
         "-speed", "200", "-soundrate", "96000",         "-drive8type", "1581", "-drive8truedrive",      # VICE divides the rate by the speed: 48000 samples per emulated second
         "-binarymonitor", "-binarymonitoraddress", f"ip4://127.0.0.1:{a.port}", "-8", os.path.abspath(a.image)],
         stdout=open(tmp + "/log", "w"), stderr=subprocess.STDOUT, start_new_session=True, env={**os.environ, "SDL_VIDEODRIVER": "dummy"})
+    rows = max(h, 24)                                                               # only the area for characters, 4:3, each pixel 2 x 5
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-vf", "scale=856:576:flags=neighbor,pad=1024:576:84:0,format=yuv420p", "-r", "30", "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+        "-vf", f"crop=640:{rows*8}:112:{135-rows*4},scale=1280:{rows*40}:flags=neighbor,pad=1440:1080:80:(oh-ih)/2,setsar=1,format=yuv420p", "-r", "30", "-c:v", "libx264", "-preset", "fast", "-crf", "17",
         "-tune", "animation", "-g", "150", video], stdin=subprocess.PIPE)
     lum = origin = None; look = {}; wrong = checked = 0; units = 0; t0 = time.time()
     def grab(m):
