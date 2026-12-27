@@ -3,7 +3,9 @@
 Plays long ASCII movies on the C128's 80-column VDC screen, streamed from a 1581 disk, with SID music and sound effects.
 It comes with a 47-minute original film.
 
-![Start screen](screenshots/start.png)
+[![Start screen](screenshots/start.png)](https://www.youtube.com/watch?v=IL8iYzqqK0o)
+
+**[Watch the film on YouTube](https://www.youtube.com/watch?v=IL8iYzqqK0o)** (47 minutes, with chapters)
 
 **[Download the disks from Releases](../../releases)**, put `bracket.d81` in a 1581 (drive 8) and reset the C128 in 80-column mode. In VICE:
 
