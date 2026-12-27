@@ -14,8 +14,13 @@ It comes with a 47-minute original film.
 It boots by itself.
 
 ## The Unclosed Bracket
-Three hundred years ago somebody opened a bracket and never closed it. Since then no day can end, no soup can cool, and no
-joke can reach its. Una, a farmer who talks to vegetables, goes to find the other half.
+> The empty set is open. It is also closed. These are not opposites.
+>
+> If you drop a map of the place you are in on the floor, one point of it lies exactly on itself. It does not matter how you fold it.
+>
+> Almost all numbers can never be named. There is no example of this.
+
+All of the above is true. None of it will help you. [Watch the film.](https://www.youtube.com/watch?v=IL8iYzqqK0o)
 
 A silent movie in 34 parts. The scripts in `movie/` give everything away: watch it first.
 
