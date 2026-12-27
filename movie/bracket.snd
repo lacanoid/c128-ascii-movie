@@ -1,0 +1,1034 @@
+; Sounds for The Unclosed Bracket. Voice 1 melody, 2 bass, 3 effects.
+; ode, dirge, king, moon, sleep: Beethoven, medieval, Grieg, Beethoven, Brahms. The rest are original.
+sound hero_m 1
+ env 0 9 2 4
+ wave pulse
+ pulse 25
+ tempo 9
+ mark
+ notes g4:2 c5:3 d5 e5:2 c5:2 g5:4 e5:2 c5:2 f5:3 e5 d5:2 b4:2 c5:6 a4:2 d5:3 e5 f5:2 d5:2 a5:4 g5:2 e5:2 d5:3 e5 d5:2 b4:2 c5:6
+ forever
+sound hero_b 2
+ env 0 8 0 3
+ wave tri
+ tempo 9
+ mark
+ notes r:2 c3:2 g3:2 c3:2 g3:2 c3:2 g3:2 e3:2 g3:2 f3:2 a3:2 g3:2 d3:2 c3:2 g3:2 c3:2 r:2 d3:2 a3:2 d3:2 a3:2 f3:2 a3:2 c3:2 g3:2 g2:2 d3:2 g3:2 d3:2 c3:2 g2:2 c3:2
+ forever
+sound chase_m 1
+ env 0 6 0 2
+ wave pulse
+ pulse 25
+ tempo 5
+ mark
+ notes e5 d#5 e5 g5 e5 c5 a4 c5 d5 c#5 d5 f5 d5 b4 g4 b4 c5 b4 c5 e5 g5 e5 c5 g4 a4 b4 c5 d5 e5:2 e5:2 a5 g#5 a5 c6 a5 e5 c5 e5 g5 f#5 g5 b5 g5 d5 b4 d5 f5 e5 d5 c5 b4 a4 g4 b4 c5:2 g5:2 c5:4
+ forever
+sound chase_b 2
+ env 0 8 0 3
+ wave tri
+ tempo 5
+ mark
+ notes a2 e3 c3 e3 a2 e3 c3 e3 g2 d3 b2 d3 g2 d3 b2 d3 c3 g3 e3 g3 c3 g3 e3 g3 f2 c3 g2 d3 c3 g3 c3 g3 a2 e3 c3 e3 a2 e3 c3 e3 g2 d3 b2 d3 g2 d3 b2 d3 f2 c3 f2 c3 g2 d3 g2 d3 c3:2 g2:2 c3:4
+ forever
+sound waltz_m 1
+ env 1 9 4 6
+ wave pulse
+ pulse 50
+ tempo 8
+ mark
+ notes e5:4 g5:2 c6:4 b5:2 a5:4 e5:2 g5:6 f5:4 a5:2 d5:4 e5:2 f5:2 e5:2 d5:2 e5:6 e5:4 g5:2 c6:4 d6:2 e6:4 c6:2 a5:6 f5:2 a5:2 c6:2 b5:4 g5:2 c6:6 r:6
+ forever
+sound waltz_b 2
+ env 0 8 0 3
+ wave tri
+ tempo 8
+ mark
+ notes c3:2 g3:2 g3:2 e3:2 g3:2 g3:2 a2:2 e3:2 e3:2 c3:2 g3:2 g3:2 d3:2 a3:2 a3:2 g2:2 f3:2 f3:2 g2:2 f3:2 f3:2 c3:2 g3:2 g3:2 c3:2 g3:2 g3:2 e3:2 g3:2 g3:2 a2:2 e3:2 e3:2 f2:2 c3:2 c3:2 d3:2 a3:2 a3:2 g2:2 f3:2 f3:2 c3:2 g3:2 g3:2 c3:6
+ forever
+sound dirge_m 1
+ env 2 10 6 8
+ wave saw
+ pulse 25
+ tempo 22
+ mark
+ notes f4 e4 f4 d4 e4 c4 d4:2 f4 f4 g4 f4 e4 d4 c4 e4 f4 e4 d4:4
+ forever
+sound dirge_b 2
+ env 1 11 4 6
+ wave tri
+ tempo 22
+ mark
+ notes d2:4 a2:4 d2:4 c2:4 a1:2 d2:4
+ forever
+sound king_m 1
+ env 0 5 0 2
+ wave pulse
+ pulse 12
+ tempo 9
+ mark
+ notes b3 c#4 d4 e4 f#4 d4 f#4:2 f4 c#4 f4:2 e4 c4 e4:2 b3 c#4 d4 e4 f#4 d4 f#4 b4 a4 f#4 d4 f#4 a4:4
+ forever
+sound king_b 2
+ env 0 8 0 3
+ wave tri
+ tempo 9
+ mark
+ notes b2:2 f#2:2 b2:2 f#2:2 b2:2 f#2:2 a2:2 e2:2 b2:2 f#2:2 b2:2 f#2:2 d3:2 a2:2 d3:2 a2:2
+ forever
+sound myst_m 1
+ env 0 7 0 5
+ wave tri
+ pulse 25
+ tempo 6
+ mark
+ notes c5 d#5 f#5 a5 f#5 d#5 c5 d#5 f#5 a5 c6 a5 b4 d5 f5 g#5 f5 d5 b4 d5 f5 g#5 b5 g#5
+ forever
+sound myst_b 2
+ env 0 12 0 6
+ wave tri
+ tempo 6
+ mark
+ notes c2:6 r:6 b1:6 r:6
+ forever
+sound sea_m 1
+ env 0 9 2 4
+ wave pulse
+ pulse 35
+ tempo 8
+ mark
+ notes a4:2 d5 d5:2 e5 f5:2 e5 d5:2 a4 b4:2 g4 g4:2 b4 a4:6 a4:2 d5 d5:2 e5 f5:2 g5 a5:2 f5 e5:2 c5 e5:2 c#5 d5:6
+ forever
+sound sea_b 2
+ env 0 8 0 3
+ wave tri
+ tempo 8
+ mark
+ notes d3:3 a3:3 d3:3 a3:3 g2:3 d3:3 a2:3 e3:3 d3:3 a3:3 d3:3 f3:3 c3:3 a2:3 d3:3 d2:3
+ forever
+sound sleep_m 1
+ env 2 9 3 7
+ wave tri
+ pulse 25
+ tempo 11
+ mark
+ notes e4 e4 g4:4 e4 e4 g4:4 e4 g4 c5:2 b4:2 a4:2 a4:2 g4:2 d4 e4 f4:2 d4:2 d4 e4 f4:4 d4 f4 b4 a4 g4:2 b4:2 c5:4
+ forever
+sound sleep_b 2
+ env 0 8 0 3
+ wave tri
+ tempo 11
+ mark
+ notes r:2 c3:2 g3:2 r:2 c3:2 g3:2 r:2 c3:2 g3:2 f3:2 a3:2 c3:2 r:2 g2:2 f3:2 r:2 g2:2 f3:2 r:2 g2:2 d3:2 g2:2 c3:4
+ forever
+sound moon_m 1
+ env 0 9 2 7
+ wave tri
+ pulse 25
+ tempo 9
+ mark
+ notes g#3 c#4 e4 g#3 c#4 e4 g#3 c#4 e4 g#3 c#4 e4 g#3 c#4 e4 g#3 c#4 e4 g#3 c#4 e4 g#3 c#4 e4 a3 c#4 e4 a3 c#4 e4 a3 d4 f#4 a3 d4 f#4 g#3 c4 f#4 g#3 c#4 e4 g#3 c#4 d#4 f#3 c4 d#4
+ forever
+sound moon_b 2
+ env 1 12 4 8
+ wave tri
+ tempo 9
+ mark
+ notes c#3:12 b2:12 a2:6 f#2:6 g#2:6 g#2:6
+ forever
+sound space_m 1
+ env 3 10 3 9
+ wave tri
+ tempo 8
+ mark
+ notes d4 a4 e5 a4 d4 a4 f5 a4 c4 g4 d5 g4 c4 g4 e5 g4 a#3 f4 c5 f4 a#3 f4 d5 f4 a3 e4 c5 e4 a3 e4 c#5 e4
+ forever
+sound space_b 2
+ env 9 12 9 11
+ wave saw
+ tempo 8
+ mark
+ notes d2:16 c2:16 a#1:16 a1:16
+ forever
+sound clock_m 1
+ env 0 5 0 3
+ wave pulse
+ pulse 18
+ tempo 7
+ mark
+ notes g4 d5 b4 d5 g4 e5 c5 e5 f#4 d5 a4 d5 g4 d5 b4 g5 e4 c5 g4 c5 d4 b4 g4 b4 a3 f#4 d4 c5 b4 g4 d4 g4
+ forever
+sound clock_b 2
+ env 0 7 0 4
+ wave tri
+ tempo 7
+ mark
+ notes g2:2 d3:2 c3:2 g3:2 d3:2 a2:2 g2:2 d3:2 c3:2 e3:2 g2:2 b2:2 d2:2 f#2:2 g2:2 g2:2
+ forever
+sound ode_m 1
+ env 1 9 5 6
+ wave pulse
+ pulse 40
+ tempo 14
+ mark
+ notes e5 e5 f5 g5 g5 f5 e5 d5 c5 c5 d5 e5 e5 d5:3 e5 e5 f5 g5 g5 f5 e5 d5 c5 c5 d5 e5 d5 c5:3
+ forever
+sound ode_b 2
+ env 0 8 0 3
+ wave tri
+ tempo 14
+ mark
+ notes c3 g3 c3 e3 g2 d3 g2 b2 c3 g3 a2 e3 g2 d3 g2:2 c3 g3 c3 e3 g2 d3 g2 b2 c3 g3 a2 e3 g2 c3:3
+ forever
+sound hush1 1
+ wait 1
+sound hush2 2
+ wait 1
+sound blip 3
+ env 0 4 0 2
+ wave pulse
+ pulse 30
+ notes a5:1
+ wait 3
+sound lblip 3
+ env 0 5 0 2
+ wave pulse
+ pulse 20
+ notes c4:1
+ wait 3
+sound deep 3
+ env 0 6 0 3
+ wave saw
+ notes e2:1
+ wait 5
+sound robo 3
+ env 0 5 0 2
+ wave tri ring
+ notes f#5:1
+ wait 4
+sound tick 3
+ env 0 2 0 0
+ wave noise
+ freq 6000
+ on
+ wait 3
+sound ding 3
+ env 0 11 0 9
+ wave tri
+ notes e6:1
+ wait 40
+sound card 3
+ env 0 8 0 6
+ wave tri
+ tempo 3
+ notes g5 c6 e6 g6
+ wait 30
+sound boom 3
+ env 0 11 0 9
+ wave noise
+ freq 900
+ on
+ slide -8
+ wait 50
+sound thud 3
+ env 0 7 0 4
+ wave noise
+ freq 500
+ on
+ slide -12
+ wait 16
+sound boing 3
+ env 0 10 0 6
+ wave tri
+ freq 180
+ on
+ loop 5
+ slide 40
+ wait 4
+ slide -30
+ wait 4
+ end
+sound slip 3
+ env 1 0 12 3
+ wave tri
+ freq 500
+ on
+ slide 42
+ wait 30
+ off
+ wait 6
+sound fall 3
+ env 1 0 12 3
+ wave tri
+ freq 2200
+ on
+ slide -34
+ wait 55
+ off
+ wait 6
+sound zap 3
+ env 0 9 0 4
+ wave saw
+ freq 2600
+ on
+ slide -90
+ wait 26
+sound gust 3
+ env 9 10 4 10
+ wave noise
+ freq 700
+ on
+ slide 14
+ wait 45
+ slide -14
+ off
+ wait 50
+sound splash 3
+ env 0 10 2 9
+ wave noise
+ freq 3500
+ on
+ slide -30
+ wait 30
+ off
+ wait 40
+sound roar 3
+ env 2 11 6 9
+ wave saw
+ freq 130
+ on
+ loop 9
+ slide 5
+ wait 4
+ slide -6
+ wait 4
+ end
+ off
+ wait 20
+sound snore 3
+ env 8 8 6 8
+ wave saw
+ freq 60
+ on
+ slide 1
+ wait 45
+ off
+ wait 20
+ wave noise
+ freq 1500
+ on
+ wait 20
+ off
+ wait 20
+sound wah 3
+ env 1 6 8 5
+ wave saw
+ tempo 14
+ notes d4 c#4 c4
+ notes b3:3
+ off
+ wait 10
+sound tada 3
+ env 0 8 6 6
+ wave pulse
+ pulse 45
+ tempo 6
+ notes c5 c5 e5 g5:5
+ off
+ wait 10
+sound roll 3
+ env 0 3 0 1
+ wave noise
+ loop 22
+ freq 2500
+ off
+ on
+ wait 3
+ end
+ env 0 10 0 8
+ freq 1200
+ off
+ on
+ wait 30
+sound buzz 3
+ env 0 0 12 2
+ wave pulse
+ pulse 50
+ freq 98
+ on
+ wait 30
+ off
+ wait 4
+sound laugh 3
+ env 0 6 2 3
+ wave pulse
+ pulse 20
+ tempo 6
+ notes g4 e4 g4 e4 d4 c4
+ wait 6
+sound glint 3
+ env 0 5 0 4
+ wave tri
+ tempo 2
+ notes c6 e6 g6 b6 g6 b6
+ wait 20
+sound heart 3
+ env 0 6 0 4
+ wave tri
+ freq 55
+ on
+ wait 9
+ off
+ on
+ wait 20
+sound steps 3
+ env 0 2 0 0
+ wave noise
+ loop 4
+ freq 1200
+ off
+ on
+ wait 14
+ end
+sound phone 3
+ env 0 3 8 2
+ wave tri
+ loop 8
+ freq 1050
+ on
+ wait 2
+ freq 1400
+ wait 2
+ end
+ off
+ wait 4
+sound modem 3
+ env 0 0 10 3
+ wave tri
+ freq 2100
+ on
+ wait 24
+ freq 1200
+ wait 12
+ wave saw ring
+ on
+ freq 1850
+ slide 9
+ wait 40
+ off
+ wait 4
+
+; ---- voices of the cast (3)
+sound v_tin 3
+ env 0 3 0 2
+ wave pulse ring
+ pulse 12
+ notes b4:1
+ wait 3
+sound v_troll 3
+ env 0 6 0 3
+ wave saw
+ tempo 3
+ notes c2 g1
+ wait 3
+sound v_old 3
+ env 1 5 0 2
+ wave tri
+ freq 260
+ on
+ slide -9
+ wait 7
+sound v_witch 3
+ env 0 4 0 2
+ wave saw
+ freq 700
+ on
+ slide 45
+ wait 5
+sound v_whale 3
+ env 4 8 4 6
+ wave tri
+ freq 140
+ on
+ slide 5
+ wait 14
+ slide -4
+ wait 8
+ off
+ wait 5
+sound roarlet 3
+ env 1 6 0 4
+ wave saw
+ freq 90
+ on
+ loop 3
+ slide 6
+ wait 2
+ slide -6
+ wait 2
+ end
+sound v_posh 3
+ env 0 5 0 2
+ wave pulse
+ pulse 35
+ tempo 3
+ notes e4 d4
+ wait 3
+sound v_quick 3
+ env 0 3 0 1
+ wave pulse
+ pulse 20
+ tempo 2
+ notes c6 g5 b5
+ wait 2
+sound v_slow 3
+ env 2 7 0 4
+ wave tri
+ freq 110
+ on
+ slide -1
+ wait 12
+sound v_moo 3
+ env 2 6 3 4
+ wave saw
+ freq 98
+ on
+ slide 2
+ wait 8
+ slide -2
+ off
+ wait 6
+sound v_sun 3
+ env 2 6 0 4
+ wave tri
+ tempo 4
+ notes e4 g4
+ wait 4
+sound v_moon 3
+ env 3 7 0 5
+ wave tri
+ tempo 5
+ notes b3 f#4
+ wait 6
+sound ook 3
+ env 0 4 0 2
+ wave tri
+ freq 330
+ on
+ slide 30
+ wait 4
+ slide -40
+ wait 5
+sound v_echo 3
+ env 0 5 0 2
+ wave pulse
+ pulse 30
+ notes a5:1
+ wait 5
+ notes a4:1
+ wait 4
+sound v_turnip 3
+ env 0 5 0 2
+ wave tri
+ freq 180
+ on
+ slide 12
+ wait 6
+sound step 4
+ env 0 2 0 0
+ wave noise
+ freq 1500
+ on
+ wait 2
+sound irisin 3
+ env 0 0 9 2
+ wave tri
+ freq 220
+ on
+ slide 34
+ wait 24
+ off
+ wait 6
+sound irisout 3
+ env 0 0 9 2
+ wave tri
+ freq 1100
+ on
+ slide -32
+ wait 30
+ off
+ wait 6
+sound gong 4
+ env 0 11 0 9
+ wave tri ring
+ freq 87
+ on
+ wait 50
+sound clash 3
+ env 0 7 0 5
+ wave pulse ring
+ pulse 8
+ freq 2300
+ on
+ slide 12
+ wait 22
+sound thunder 3
+ env 0 13 2 11
+ wave noise
+ freq 1700
+ on
+ slide -14
+ wait 26
+ freq 700
+ slide 4
+ wait 30
+ slide -5
+ off
+ wait 60
+sound creak 3
+ env 0 0 6 2
+ wave pulse
+ pulse 6
+ freq 90
+ on
+ loop 6
+ slide 9
+ wait 4
+ slide -7
+ wait 3
+ end
+ off
+ wait 4
+sound typew 3
+ env 0 2 0 0
+ wave noise
+ loop 5
+ freq 5200
+ off
+ on
+ wait 5
+ end
+ env 0 8 0 4
+ wave tri
+ notes a6:1
+ wait 14
+sound harp 3
+ env 0 8 0 6
+ wave tri
+ tempo 3
+ notes c4 e4 g4 b4 c5 e5 g5 b5 c6 e6 g6 b6
+ wait 30
+sound whip 3
+ env 0 3 0 2
+ wave noise
+ freq 1200
+ on
+ slide 260
+ wait 9
+ env 0 5 0 3
+ freq 3800
+ slide 0
+ off
+ on
+ wait 8
+sound rocket 3
+ env 2 0 12 8
+ wave noise
+ freq 300
+ on
+ slide 26
+ wait 110
+ off
+ wait 40
+sound ooh 3
+ env 6 8 8 9
+ wave tri
+ freq 294
+ on
+ slide 2
+ wait 40
+ slide -3
+ wait 30
+ off
+ wait 40
+sound snip 3
+ env 0 2 0 1
+ wave noise
+ freq 8000
+ on
+ wait 4
+ freq 5000
+ off
+ on
+ wait 6
+sound bubble 3
+ env 0 4 0 1
+ wave tri
+ loop 5
+ freq 300
+ off
+ on
+ slide 40
+ wait 6
+ end
+sound crumble 3
+ env 0 6 4 8
+ wave noise
+ loop 9
+ freq 900
+ off
+ on
+ slide -30
+ wait 5
+ end
+ off
+ wait 40
+sound squeak 3
+ env 0 3 6 2
+ wave tri
+ freq 1800
+ on
+ slide 60
+ wait 5
+ slide -50
+ wait 6
+ off
+ wait 3
+sound bigbell 3
+ env 0 12 0 11
+ wave tri ring
+ freq 196
+ on
+ wait 90
+sound moo 3
+ env 5 8 10 9
+ wave saw
+ freq 128
+ on
+ slide 5
+ wait 12
+ slide 0
+ wait 26
+ slide -3
+ wait 14
+ off
+ wait 24
+sound v_cow 3
+ env 2 6 4 4
+ wave saw
+ freq 120
+ on
+ slide 4
+ wait 6
+ slide -4
+ wait 5
+ off
+ wait 3
+sound meow 3
+ env 3 7 7 5
+ wave pulse
+ pulse 25
+ freq 520
+ on
+ slide 30
+ wait 10
+ slide -16
+ wait 18
+ off
+ wait 8
+sound trumpet 3
+ env 2 6 9 6
+ wave saw
+ freq 440
+ on
+ slide 22
+ wait 9
+ loop 5
+ slide 40
+ wait 2
+ slide -40
+ wait 2
+ end
+ off
+ wait 10
+sound quack 3
+ env 0 4 3 2
+ wave pulse
+ pulse 9
+ loop 3
+ freq 420
+ off
+ on
+ slide -14
+ wait 9
+ end
+ off
+ wait 4
+sound ufo 3
+ env 6 0 9 9
+ wave tri
+ freq 600
+ on
+ loop 14
+ slide 36
+ wait 5
+ slide -36
+ wait 5
+ end
+ off
+ wait 20
+sound moolow 3
+ env 4 8 10 9
+ wave saw
+ freq 88
+ on
+ slide 3
+ wait 14
+ slide 0
+ wait 20
+ slide -2
+ wait 16
+ off
+ wait 24
+sound moored 3
+ env 5 9 11 11
+ wave saw
+ freq 150
+ on
+ slide 3
+ wait 12
+ slide -2
+ wait 90
+ off
+ wait 40
+sound v_alien 3
+ env 2 5 5 3
+ wave tri
+ freq 700
+ on
+ loop 2
+ slide 40
+ wait 3
+ slide -45
+ wait 3
+ end
+ off
+ wait 3
+; ---- background noises (4: they borrow the bass for a moment)
+sound bird 4
+ env 0 3 0 1
+ wave tri
+ tempo 3
+ notes b6 g6 b6 a6
+ wait 6
+ notes b6 b6
+ wait 4
+sound bird2 4
+ env 0 3 0 1
+ wave tri
+ freq 2600
+ on
+ slide 70
+ wait 7
+ slide -90
+ wait 6
+ off
+ wait 3
+sound cricket 4
+ env 0 2 0 0
+ wave pulse
+ pulse 20
+ loop 6
+ freq 3700
+ off
+ on
+ wait 3
+ end
+sound drip 4
+ env 0 5 0 2
+ wave tri
+ freq 900
+ on
+ slide 60
+ wait 5
+ off
+ wait 12
+sound surf 4
+ env 9 9 0 8
+ wave noise
+ freq 900
+ on
+ slide 9
+ wait 40
+ slide -9
+ wait 30
+sound breeze 4
+ env 10 10 0 9
+ wave noise
+ freq 420
+ on
+ slide 5
+ wait 44
+ slide -5
+ wait 40
+sound owl 4
+ env 3 6 4 5
+ wave tri
+ freq 392
+ on
+ wait 9
+ off
+ wait 8
+ freq 370
+ on
+ slide -1
+ wait 18
+ off
+ wait 9
+sound tick2 4
+ env 0 2 0 0
+ wave pulse
+ pulse 10
+ freq 1400
+ on
+ wait 20
+ freq 1000
+ off
+ on
+ wait 6
+sound hum 4
+ env 6 0 5 6
+ wave pulse
+ pulse 8
+ freq 50
+ on
+ wait 50
+ off
+ wait 14
+sound spark 4
+ env 0 2 0 1
+ wave noise
+ loop 4
+ freq 7000
+ off
+ on
+ slide -200
+ wait 4
+ end
+sound keys 4
+ env 0 1 0 0
+ wave noise
+ loop 7
+ freq 4300
+ off
+ on
+ wait 4
+ freq 5600
+ off
+ on
+ wait 3
+ end
+sound crackle 4
+ env 0 2 0 0
+ wave noise
+ loop 4
+ freq 2600
+ off
+ on
+ wait 6
+ freq 3900
+ off
+ on
+ wait 2
+ end
+sound gull 4
+ env 1 4 6 3
+ wave saw
+ loop 3
+ freq 1300
+ off
+ on
+ slide -28
+ wait 13
+ end
+ off
+ wait 5
+sound chain 4
+ env 0 3 0 2
+ wave pulse ring
+ pulse 6
+ loop 4
+ freq 1900
+ off
+ on
+ wait 5
+ end
+sound baa 4
+ env 1 3 8 4
+ wave pulse
+ pulse 14
+ loop 7
+ freq 310
+ wait 2
+ freq 285
+ on
+ wait 3
+ end
+ off
+ wait 5
+sound creak4 4
+ env 0 0 5 2
+ wave pulse
+ pulse 5
+ freq 70
+ on
+ slide 3
+ wait 22
+ off
+ wait 4
+sound clink 4
+ env 0 4 0 2
+ wave tri ring
+ freq 1650
+ on
+ wait 9
+; ---- from sonido64's KLING tables, github.com/lacanoid/sonido64
+kling coin 3 arcade COIN
+kling jump 3 arcade JUMP
+kling laser 3 arcade LASER
+kling explode 3 arcade EXPLODE
+kling powerup 3 arcade POWERUP
+kling bounce 3 arcade BOUNCE
+kling oneup 3 arcade 1UP
+kling gameover 3 arcade GAMEOVER
+kling warp 3 arcade WARP
+kling phaser 3 scifi PHASER
+kling teleport 3 scifi TELEPORT
+kling sonar 4 scifi SONAR
+kling engine 3 scifi ENGINE
+kling shield 3 scifi SHIELD
+kling warpout 3 scifi WARPOUT
+kling beam 3 scifi BEAM
+kling crash 3 drums CRASH
+kling clap 3 drums CLAP
+kling cowbell 4 drums COWBELL
+kling kick 4 drums KICK
+kling skid 3 game SKID
+kling hatch 3 game HATCH
+kling clang 3 game CLANG
+kling screech 3 game SCREECH
+kling pop 3 game POP
+kling spawn 3 game SPAWN
+kling alarm 3 alarms BELL
+kling chime 3 alarms CHIME
+kling cuckoo 3 alarms CUCKOO
+kling rooster 3 alarms ROOSTER
+kling klaxon 3 alarms KLAXON
+kling siren 3 alarms SIREN
+kling fanfare 3 alarms FANFARE
+kling robot 3 alarms ROBOT
+kling spring 3 alarms BOING
+kling beepbeep 3 alarms BEEPBEEP
+kling denied 3 ui ERROR
+kling question 3 ui QUESTION
+kling select 3 ui OK
+kling flap 3 game FLAP
