@@ -1104,7 +1104,7 @@ keys2   lda $dc01               ; row with STOP, SPACE
         beq knone
         tax
         bne knone               ; released
-        sta $d418               ; A = 0: silence
+        jsr voldown             ; silence
 -       jsr pump                ; paused: wait for release, then a new press
         lda $dc01
         and #$10
@@ -1115,8 +1115,7 @@ keys2   lda $dc01               ; row with STOP, SPACE
         and #$10
         bne -
         sta key
-        lda volume
-        sta $d418
+        jsr volup
         lda $dd06
         sta sndtb
         sta lasttb              ; the pause never happened
@@ -1569,17 +1568,40 @@ sndinit jsr sndoff
         sta sndtb
         lda #15
         sta volume
-        sta $d418
+; volume from 0 to its value, and from there to 0, in small steps
+volup   ldy #0
+-       sty $d418
+        jsr vstep
+        cpy volume
+        iny
+        bcc -
         rts
-sndoff  ldx #24
+voldown ldy volume
+-       sty $d418
+        jsr vstep
+        dey
+        bpl -
+        rts
+vstep   ldx #0                  ; about 0.6 ms
+-       dex
+        bne -
+        rts
+sndoff  jsr voldown
+        ldx #24
         lda #0
 -       sta $d400,x
+        dex
+        bpl -
+        ldx #25
+-       sta sctl,x
         dex
         bpl -
         ldx #3
 -       sta vact,x
         dex
         bpl -
+        sta giveb
+        sta volume
         sta cuen
         lda #7
         sta voff+1
@@ -1605,7 +1627,14 @@ svoice  lda vact,x
         sta vfh,x
         dec vwait,x
         bne +
-        lda vpl,x
+        cpx #3
+        bne svrun
+        lda giveb
+        beq svrun
+        jsr giveback
+        ldx #3
+        bne snext
+svrun   lda vpl,x
         sta sndp
         lda vph,x
         sta sndp+1
@@ -1639,18 +1668,22 @@ srun    jsr sfetch
         lda sndp+1
         sta vph,x
         rts
-send0   sta vact,x
-        ldy voff,x
+send0   ldy voff,x
+        cpx #3
+        beq +
+        sta vact,x
         lda vctl,x
         and #$fe
-        sta $d404,y
-        cpx #3                  ; channel 3 gives voice 2 back to channel 1
-        bne +
+        jmp setctl
++       lda #1                  ; channel 3: fade first, give the voice back at the next tick
+        sta giveb
+        sta vwait+3
+        jmp soften
+giveback lda #0                 ; voice 2 is silent: back to channel 1
+        sta giveb
+        sta vact+3
         ldy #7
         sty voff+1
-        lda vctl+1
-        and #$fe
-        sta $d404,y
         lda vad+1
         sta $d405,y
         lda vsr+1
@@ -1659,7 +1692,9 @@ send0   sta vact,x
         sta $d402,y
         lda vpwh+1
         sta $d403,y
-+       rts
+        lda vctl+1
+        and #$fe
+        jmp setctl
 snotwt  cmp #$a0
         bcc scmd
         sbc #$a0
@@ -1673,8 +1708,8 @@ snotwt  cmp #$a0
         and #$fe
         sta $d404,y
         ora #1
-        sta $d404,y
-        bne srun
+        jsr setctl
+        jmp srun
 scmd    asl
         tay
         lda scmds+1,y
@@ -1697,8 +1732,18 @@ cslide  jsr sfetch
 cctl    jsr sfetch
         sta vctl,x
         ldy voff,x
-        sta $d404,y
+        jsr setctl
         jmp srun
+setctl  sta $d404,y
+        sta sctl,y
+        rts
+; let what a SID voice plays (Y = 0, 7, 14, or $19: none) fade in a few ms, its waveform still on: no click
+soften  lda #0
+        sta $d405,y
+        sta $d406,y
+        lda sctl,y
+        and #$fe
+        jmp setctl
 cenv    jsr sfetch
         ldy voff,x
         sta $d405,y
@@ -1784,18 +1829,14 @@ scue    cpy cuen
         bne +
         lda #$19                ; $D419-$D41F ignore writes
         sta voff+1
-+
+        lda #0
+        sta giveb
++       ldy voff,x              ; the old sound fades for a whole tick, then the new one starts from silence
+        jsr soften
         lda #0
         sta vsl,x
         sta vsh,x
-        sta vctl,x
-        sta vfl,x
-        sta vfh,x
-        ldy voff,x
-        sta $d404,y
-        sta $d405,y             ; envelope at rest, so the attack starts at once
-        sta $d406,y
-        lda #1
+        lda #2
         sta vwait,x
         sta vact,x
         ldy sval
@@ -1819,7 +1860,9 @@ vctl    .fill 4
 vcnt    .fill 4
 vll     .fill 4
 vlh     .fill 4
-volume  .byte 15
+sctl    .fill 26                ; control register of each SID voice, by offset
+giveb   .byte 0
+volume  .byte 8                 ; BASIC starts with this
 sval    .byte 0
 cuen    .byte 0
 cues    .fill 8
