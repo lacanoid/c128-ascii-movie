@@ -67,6 +67,11 @@ characters. This is the usual ASCII-movie layout. A saved web page with the text
 `film = '...'` string is read too. For movies other than this one: use what you have the right to use.
 The packer decodes its own output and compares it with the input before writing it.
 
+Films in the same layout but another size, speed or character set can be converted first. The converter finds the
+number of lines per frame itself and tells what it repaired:
+
+    python3 tools/convert.py film.ascii film.txt                      # --size 80x24 centres it, --fps 24 for other time units
+
 A duration line can also start sounds, for example `2 !boom`. They are defined in a text file;
 the commands are listed in `tools/sounds.py`.
 
