@@ -16,10 +16,10 @@ def main():
     data = open(a.movie, "rb").read(); movie = list(asciipack.decode(data)); w, h, ticks = data[2], data[3], data[7]
     if ticks != 60 // FPS: sys.exit("only movies in 1/15 s units")
     if not any(f[2] for f in movie[:a.frames]): sys.exit("this movie has no sound: the recorder needs at least one to line things up")
-    total = min(len(movie), a.frames); L = V.labels(); tmp = tempfile.mkdtemp(); wav, video = tmp + "/s.wav", tmp + "/v.mkv"
+    total = min(len(movie), a.frames); L = V.labels(); V.free_port(a.port); tmp = tempfile.mkdtemp(); wav, video = tmp + "/s.wav", tmp + "/v.mkv"
     p = subprocess.Popen([a.vice, "-config", tmp + "/rc", "-default", "-80col", "-sound", "-sounddev", "wav", "-soundarg", wav, "-soundoutput", "1",
         "-speed", "200", "-soundrate", "96000",         "-drive8type", "1581", "-drive8truedrive",      # VICE divides the rate by the speed: 48000 samples per emulated second
-        "-binarymonitor", "-binarymonitoraddress", f"ip4://127.0.0.1:{a.port}", "-8", os.path.abspath(a.image)],
+        "-binarymonitor", "-binarymonitoraddress", f"ip4://127.0.0.1:{a.port}", "-8", V.own_copy(a.image, tmp)],
         stdout=open(tmp + "/log", "w"), stderr=subprocess.STDOUT, start_new_session=True, env={**os.environ, "SDL_VIDEODRIVER": "dummy"})
     rows = max(h, 24)                                                               # only the area for characters, 4:3, each pixel 2 x 5
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

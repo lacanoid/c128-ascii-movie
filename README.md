@@ -78,6 +78,16 @@ the commands are listed in `tools/sounds.py`.
 `@7` on a duration line starts chapter 7 (0-99) at that frame. Frames of a chapter never copy from before it,
 so the player can start there. The disk directory gets one entry per chapter that points into the middle of MOVIE.
 
+## Several films on one disk
+    ./build.sh first.txt build/first.d81                    # packs each film: build/first.amv
+    ./build.sh second.txt build/second.d81
+    DISK="Film night" python3 tools/mkd81.py films.d81 build/player.prg build/first.amv "First" build/second.amv "Second"
+
+With more than one film (at most 14) the disk gets a file CONTENTS and the player shows a menu: CRSR keys and RETURN, or
+the film's number. When a film ends or STOP is pressed, the menu comes back; STOP there quits.
+A disk with one film starts it at once. A title after a film is also shown on its start screen.
+The form of CONTENTS is described in `src/player.asm`, at `menu`.
+
 ## How it works
 - **Packing**: each frame is coded as "same as before", literals, spaces, a shifted copy of the
   previous frame, or a copy from the last 36K of decoded frames. Format: top of `tools/asciipack.py`.
@@ -97,6 +107,7 @@ so the player can start there. The disk directory gets one entry per chapter tha
     python3 tools/vicetest.py /path/to/x128 build/bracket.d81 build/bracket.amv --jump '7,12,>,<<,0' --frames 40
     python3 tools/keytest.py build/player.prg build/player.lbl      # key scan, without VICE
 Runs VICE and compares the VDC memory with the movie after each frame.
+`--pick 2` chooses the second film in the menu first; `--pick ddr` does it with the keys: down, down, RETURN.
 
 ## Record a video
     python3 tools/record.py /path/to/x128 build/bracket.d81 build/bracket.amv bracket.mp4

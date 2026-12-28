@@ -4,7 +4,7 @@
 usage: vicetest.py x128-binary image.d81 movie.amv [options]      (see --help)
 Uses VICE's binary monitor. The emulator runs in warp mode with its own empty configuration.
 """
-import argparse, os, re, signal, socket, struct, subprocess, sys, tempfile, time
+import argparse, os, re, shutil, signal, socket, struct, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import asciipack
 
@@ -64,6 +64,17 @@ class Mon:
         self.cmd(0x32, struct.pack("<BHBBH", 0, 1, 3, k, v))
     def keys(self, t): self.cmd(0x72, bytes([len(t)]) + t)
 
+def free_port(port):
+    """stop if another program has the port: we would talk to its VICE. Bind, do not connect: that would halt it"""
+    with socket.socket() as t:
+        t.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try: t.bind(("127.0.0.1", port))
+        except OSError: sys.exit(f"port {port} is in use: choose another with --port")
+
+def own_copy(image, folder):
+    """each run gets its own copy of the disk"""
+    return shutil.copy(image, os.path.join(folder, "disk.d81"))
+
 def labels():
     return {m[1]: int(m[2], 16) for l in open(HERE + "/../build/player.lbl")
             if (m := re.match(r"(\w+)\s*=\s*\$?([0-9a-f]+)$", l.strip()))}
@@ -77,19 +88,29 @@ def main():
     ap.add_argument("--exit", choices=["end", "stop"], help="also check the exit: natural end, or STOP key")
     ap.add_argument("--end-only", type=int, metavar="N", help="run unpaused to the end (N times, for --loop movies)")
     ap.add_argument("--jump", default="", help="chapters to jump to one after the other, e.g. 7,12,0,>,<<: compares --frames frames after each")
+    ap.add_argument("--pick", default="", help="choose in the menu first: a film's number, or the keys u, d, r (up, down, RETURN), e.g. ddr")
     ap.add_argument("--vice-opts", default="", help="extra emulator options")
-    a = ap.parse_args(); L = labels(); tmp = tempfile.mkdtemp()
+    a = ap.parse_args(); L = labels(); free_port(a.port); tmp = tempfile.mkdtemp()
     movie = list(asciipack.decode(open(a.movie, "rb").read()))
     head = open(a.movie, "rb").read(16); w = head[2]
     def same_picture(x, y): return x == y if not head[9] & 2 else x[:w-5] + x[w:] == y[:w-5] + y[w:]   # clock shown
     p = subprocess.Popen([a.vice, "-config", tmp + "/rc", "-default", "-80col", "-warp", "-sounddev", "dummy",
         "-soundwarpmode", "0", "-drive8type", "1581", "-drive8truedrive", "-binarymonitor",
-        "-binarymonitoraddress", f"ip4://127.0.0.1:{a.port}", "-8", os.path.abspath(a.image)] + a.vice_opts.split(),
+        "-binarymonitoraddress", f"ip4://127.0.0.1:{a.port}", "-8", own_copy(a.image, tmp)] + a.vice_opts.split(),
         stdout=open(tmp + "/log", "w"), stderr=subprocess.STDOUT,
         start_new_session=True, env={**os.environ, "SDL_VIDEODRIVER": "dummy"})     # no window, so no stray key presses either
     good = bad = 0; i = -1; t0 = time.time(); ok = False
     try:
-        m = Mon(a.port, p); bp = m.brk(L["shown"]); cnt = L["frames"]
+        m = Mon(a.port, p); cnt = L["frames"]
+        def pick(keys):
+            q = m.brk(L["mgot"]); codes = [int(keys)] if keys.isdigit() else [{"u": 12, "d": 13, "r": 14}[k] for k in keys]
+            for k, c in enumerate(codes):
+                m.go(); m.seta(255); m.go(); m.seta(c)              # A = the key just read; between presses none
+            m.delete(q)
+        if a.pick:
+            q = m.brk(L["mgot"]); m.go(); m.delete(q); scr = m.mem(0, 2000, "vdc").decode("latin-1")
+            print("\n".join("  | " + scr[k:k+80].rstrip() for k in range(0, 2000, 80) if scr[k:k+80].strip())); pick(a.pick)
+        bp = m.brk(L["shown"])
         if a.end_only:
             m.delete(bp); m.s.settimeout(a.seconds); bp = m.brk(L["mend"]); a.frames = 0
             for _ in range(a.end_only):
@@ -136,7 +157,10 @@ def main():
         if a.exit:
             m.delete(bp); q = m.brk(L["quit"])
             if a.exit == "stop": m.setpc(L["mstop"])
-            m.go(); m.delete(q); m.go(False); time.sleep(5)
+            m.go(); m.delete(q)
+            if a.pick:                                              # back to the menu, and STOP there
+                q = m.brk(L["mgot"]); m.go(); print("  back in the menu"); m.seta(255); m.go(); m.seta(15); m.delete(q)
+            m.go(False); time.sleep(5)
             m.keys(b"DIRECTORY\r"); m.go(False); time.sleep(3)
             scr = m.mem(0, 2000, "vdc")
             text = "".join(chr(c + 64) if 0 < c < 27 else chr(c) if 32 <= c < 64 else "." for c in (x & 127 for x in scr))
@@ -145,6 +169,7 @@ def main():
     except (OSError, EOFError, RuntimeError) as e: print("  failed:", repr(e))
     finally:
         os.killpg(p.pid, signal.SIGTERM); p.wait()      # the x128 launcher is a script: stop its child too
+        shutil.rmtree(tmp, ignore_errors=True)
     print(f"{'PASS' if ok else 'FAIL'}: {good} compared frames match, {bad} differ, reached frame {i + 1}/{len(movie)}, {time.time() - t0:.0f} s")
     sys.exit(not ok)
 if __name__ == "__main__": main()

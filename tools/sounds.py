@@ -15,9 +15,10 @@
     forever               back to the start of 'notes'/commands after 'mark'
     mark
   kling NAME VOICE TABLE EFFECT     an effect from a sonido64 KLING table (12 bytes a row, 50 Hz):
-                        TABLE.s is looked for in sonido64/ beside this file; its chain is followed
+                        TABLE.s is looked for in sonido64/ beside this file or in movie/; its chain is followed
 """
 import os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 BASE, MAX = 0xE000, 0x1E00
 SEMI = dict(c=0, d=2, e=4, f=5, g=7, a=9, b=11)
 WAVE = dict(tri=16, saw=32, pulse=64, noise=128, sync=2, ring=4)
@@ -28,7 +29,7 @@ def w16(v): return [v & 255, v >> 8 & 255]
 def kling(path, table, effect):
     """translate a KLING row, and the rows it chains to, to program bytes"""
     rows, names = [], {}
-    for l in open(os.path.join(os.path.dirname(path), "sonido64", table + ".s")):
+    for l in open(next(f for d in (os.path.dirname(path), HERE + "/../movie") if os.path.exists(f := os.path.join(d, "sonido64", table + ".s")))):
         m = re.match(r"\s*\.byte\s+(.*?);\s*(\d+)\s+(.*)", l)
         if m: names[m[3].split("(")[0].split(":")[0].strip().replace(" ", "")] = len(rows); rows.append([int(v.strip().replace("$", "0x"), 0) for v in m[1].split(",") if v.strip()])
     n, out, seen = names[effect], [], set()

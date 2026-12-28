@@ -20,6 +20,10 @@ BANKMAX = $1e00
 RING    = $40           ; first page of ring and history
 RINGEND = $d0
 FILLMIN = 12            ; space runs at least this long use the VDC block fill
+TOC     = $4000         ; the file CONTENTS, while a film is being chosen
+MANY    = $fe           ; in place of the start screen's text: several films, show the menu
+KEYGO     = 14            ; keys in the menu
+KEYEND   = 15
 GAP     = 8             ; unchanged gaps up to this are redrawn: cheaper than a new address
 
 BANK0   = $ff01         ; a write here selects bank 0 RAM + I/O (via $D501)
@@ -121,35 +125,22 @@ main    cld
         bcs +
         lda #8
 +       sta device
-        ldx #statend-stats-1
-        lda #0
-        sta result
-        sta jumpf
-        sta jact
-        sta playing
--       sta stats,x
-        dex
-        bpl -
-        lda #$ff
-        sta minbuf
         sei
         ldx #zpend-zp-1
 -       lda zp,x
         sta zpsave,x
         dex
         bpl -
-        lda #80                 ; start screen first: 80 x 25, white
-        sta width
-        lda #25
-        sta height
-        lda #$f0
-        sta colour
-        sta early
+        jsr fresh
         jsr vdcsave
         jsr vdcmode
         jsr font
-        jsr intro
-        cli
+        lda introtx
+        cmp #MANY
+        bne +
+        jmp menu                ; several films: choose one first
++       jsr intro
+film    cli
         jsr opencmd
         bcc +
         lda #$80
@@ -199,7 +190,13 @@ ended   bcc +
 quit    jsr hwrestore
         cli
         jsr closecmd
-quit2   sei
+quit2   lda introtx             ; several films: back to the menu, unless something failed
+        cmp #MANY
+        bne leave
+        lda result
+        bne leave
+        jmp menu
+leave   sei
         jsr vdcrestore
         ldx #zpend-zp-1
 -       lda zpsave,x
@@ -236,6 +233,29 @@ print   lda msgs,x
         inx
         bne print
 +       rts
+
+; a clean start for a film; the start screen is 80 x 25, white
+fresh   ldx #statend-stats-1
+        lda #0
+        sta result
+        sta jumpf
+        sta jact
+        sta playing
+        sta clkseen
+        sta clkdirt
+-       sta stats,x
+        dex
+        bpl -
+        lda #$ff
+        sta minbuf
+        lda #80
+        sta width
+        lda #25
+        sta height
+        lda #$f0
+        sta colour
+        sta early
+        rts
 
 msgload .byte 13
         .text "loading movie..."
@@ -331,6 +351,202 @@ ichar   jsr sfetch
         jsr vwrite
         jmp ichar
 idone   rts
+
+; ---------------------------------------------------------------- menu
+; File CONTENTS, loaded at TOC: number of films, screen address of the first line's marker (high, low),
+; address of each film's start screen (low, high), then the text of the menu, then those start screens.
+; Film n is in the file MOVIE x, its chapters in CHAPTER nn x, with x = A, B, C...
+menu    sei
+        jsr fresh
+        jsr vdcmode
+        inc inmenu
+        cli
+        jsr opencmd
+        dec inmenu
+        bcc +
+        lda #$80
+        sta result
+        jmp leave
++       sei
+        jsr hwinit
+        jsr rxinit
+        lda #<TOC
+        sta dst
+        lda #>TOC
+        sta dst+1
+mload   lda #1
+        ldy #0
+        jsr need
+        bcs mleave              ; STOP or an error
+        jsr used
+        bne +
+        cpx #0
+        beq mloaded
++       jsr getbyte
+        ldy #0
+        sta (dst),y
+        inc dst
+        bne mload
+        inc dst+1
+        bne mload
+mleave  jsr hwrestore
+        cli
+        jsr closecmd
+        jmp leave
+mloaded lda TOC
+        asl
+        adc #<TOC+3
+        sta sndp
+        lda #>TOC
+        adc #0
+        sta sndp+1
+        jsr iline
+        lda #$80                ; first every key must be up
+        sta mold
+        lda #">"
+        jsr mmark
+mwaitk  lda $dd06               ; look once per tick
+-       cmp $dd06
+        beq -
+        jsr mscan
+mgot    cmp mold                ; (tests put a key in A here)
+        beq mwaitk
+        ldx mold
+        bpl +
+        cpx #$80
+        bne +
+        cmp #$ff
+        bne mwaitk
++       sta mold
+        cmp #$ff
+        beq mwaitk
+        cmp #KEYEND
+        beq mleave
+        cmp #KEYGO
+        beq mchosen
+        cmp #10
+        bcs +
+        sbc #0                  ; C=0: digit - 1
+        bmi mwaitk
+        cmp TOC
+        bcs mwaitk
+        pha
+        lda #" "
+        jsr mmark
+        pla
+        sta msel
+        lda #">"
+        jsr mmark
+        jmp mchosen
++       lsr                     ; even: up, odd: down
+        php
+        lda #" "
+        jsr mmark
+        ldx msel
+        plp
+        bcs mdown
+        dex
+        bpl mset
+        ldx TOC
+        dex
+        bpl mset
+mdown   inx
+        cpx TOC
+        bcc mset
+        ldx #0
+mset    stx msel
+        lda #">"
+        jsr mmark
+        jmp mwaitk
+
+mchosen lda $dd06               ; wait until the key is up: SPACE would skip the start screen
+-       cmp $dd06
+        beq -
+        jsr mscan
+        cmp #$ff
+        bne mchosen
+        jsr hwrestore
+        cli
+        jsr closecmd
+        sei
+        lda #$f0
+        sta early
+        jsr vclear
+        lda msel
+        clc
+        adc #$41
+        sta cmdfilm+1
+        sta cmdcfilm+1
+        lda #$20
+        sta cmdfilm
+        sta cmdcfilm
+        lda msel
+        asl
+        tax
+        lda TOC+3,x
+        sta sndp
+        lda TOC+4,x
+        sta sndp+1
+        jsr iline
+        jmp film
+
+mmark   pha                     ; A = marker for line msel
+        lda TOC+1
+        sta tmp+1
+        lda TOC+2
+        ldx msel
+-       dex
+        bmi +
+        clc
+        adc #80
+        bcc -
+        inc tmp+1
+        bne -
++       pha
+        lda tmp+1
+        #vset 18
+        pla
+        #vset 19
+        pla
+        #vset 31
+        rts
+
+; key in A: digit, 10/12 up or left, 11/13 down or right, KEYGO, KEYEND, $FF none
+mscan   jsr dscan
+        cmp #$ff
+        bne mout
+        ldy #6
+-       lda mcol,y
+        sta $dc00
+        lda mext,y
+        sta $d02f
+        lda $dc01
+        and mmask,y
+        beq +
+        dey
+        bpl -
++       lda #$ff
+        sta $d02f
+        tya
+        bmi mnone
+        bne +                   ; 0: the CRSR up/down key, SHIFT turns it round
+        jsr shifted
+        lda #13
+        bcc mnone
+        lda #12
+        bne mnone
++       lda mcode,y
+mnone   ldx #$7f
+        stx $dc00
+mout    rts
+;             CRSR SPACE RETURN STOP ENTER  up  down
+mcol    .byte $fe, $7f,  $fe,   $7f, $ff,  $ff, $ff
+mext    .byte $ff, $ff,  $ff,   $ff, $fd,  $fb, $fb
+mmask   .byte $80, $10,  $02,   $80, $10,  $08, $10
+mcode   .byte 13,  KEYGO,  KEYGO,   KEYEND, KEYGO, 12, 13
+mold    .byte 0
+msel    .byte 0
+inmenu  .byte 0
 
 ; fill the buffer, leave time to read, then go dark. C=1: STOP, an error or a chapter key
 curtain ldy #$40
@@ -604,7 +820,10 @@ digits  lda now                 ; look once per tick
         clc
         rts
 +       sta jscan
-        ldy #22
+        jsr dscan
+        jmp dgot
+; key in A: digit, 10 left, 11 right, $FF none
+dscan   ldy #22
 -       lda dcol,y
         sta $dc00
         lda dext,y
@@ -617,25 +836,32 @@ digits  lda now                 ; look once per tick
 +       cpy #22                 ; the CRSR key: SHIFT turns it round
         bne +
         dey
-        lda #$fd
-        sta $dc00
-        lda $dc01
-        bpl dleft
-        lda #$bf
-        sta $dc00
-        lda $dc01
-        and #$10
-        bne +
-dleft   dey
+        jsr shifted
+        bcc +
+        dey
 +       lda #$7f
         sta $dc00
         ldx #$ff
         stx $d02f
         tya
-        bmi dgot                ; none: $FF
+        bmi +                   ; none: $FF
         cmp #10
-        bcc dgot
+        bcc +
         sbc #10
++       rts
+shifted lda #$fd                ; C=1: a SHIFT key is down
+        sta $dc00
+        lda $dc01
+        bpl +
+        lda #$bf
+        sta $dc00
+        lda $dc01
+        and #$10
+        beq +
+        clc
+        rts
++       sec
+        rts
 dgot    cmp jkey                ; (tests put a digit in A here)
         beq dtime
         ldx jkey
@@ -1773,7 +1999,7 @@ pdone   sta BANK0
         sta rxstate
         rts
 
-; burst command U0, fast load, file MOVIE or CHAPTER nn; C=1 if the drive is not a fast one
+; burst command U0, fast load, file MOVIE, CHAPTER nn or CONTENTS; C=1 if the drive is not a fast one
 opencmd lda #0
         tax
         jsr $ff68               ; SETBNK
@@ -1792,6 +2018,9 @@ opencmd lda #0
         lda jumpf
         beq +
         ldx #cmdchap-cmdtxt
++       lda inmenu
+        beq +
+        ldx #cmdtoc-cmdtxt
 +
 -       lda cmdtxt,x
         beq +
@@ -1810,10 +2039,14 @@ opencmd lda #0
         sec
         rts
 cmdtxt  .byte $55, $30, $1f
-        .byte $4d, $4f, $56, $49, $45, 0
+        .byte $4d, $4f, $56, $49, $45                    ; MOVIE, or MOVIE x
+cmdfilm .byte 0, 0, 0
 cmdchap .byte $55, $30, $1f
         .byte $43, $48, $41, $50, $54, $45, $52, $20     ; CHAPTER nn
-cmdnum  .byte $30, $30, 0
+cmdnum  .byte $30, $30
+cmdcfilm .byte 0, 0, 0
+cmdtoc  .byte $55, $30, $1f
+        .byte $43, $4f, $4e, $54, $45, $4e, $54, $53, 0  ; CONTENTS
 
 closecmd jsr $ffcc
         lda #15
